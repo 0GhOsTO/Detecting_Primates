@@ -24,9 +24,8 @@ Detecting_Primates/
 ├── temporary_generated/    Summary CSVs produced by the tools
 ├── UROP_Presentation/      UROP presentation slides and PDF
 ├── random/                 Miscellaneous reference files
-├── site_map/               (empty)
-├── temp/                   (empty)
-└── terminated/             (empty)
+├── site_map/               (empty) - will include the .html files that show where the data were collected. 
+└── terminated/             (empty) - Python file that tried to do something, but decided not to use it. 
 ```
 
 ---
