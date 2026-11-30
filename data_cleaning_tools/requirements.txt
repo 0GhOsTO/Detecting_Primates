@@ -1,0 +1,5 @@
+# External dependencies required by scripts in the Primate_Identifier folder
+# (specifically annotation_note.py for Spectrogram and Audio Player features)
+numpy
+matplotlib
+
