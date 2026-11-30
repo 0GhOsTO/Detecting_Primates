@@ -1,3 +1,0 @@
-Selection	View	Channel	Begin Time (s)	End Time (s)	Low Freq (Hz)	High Freq (Hz)	Delta Time (s)	Delta Freq (Hz)	Avg Power Density (dB FS/Hz)	Annotation
-1	Waveform 1	1	0.000000000	2.999958333	0.000	4000.000	3.0000	4000.000		Not-Target, Abiotic_Abiotic Rain, Biotic_Biotic Bird_Biotic Insect_Biotic Mammal, Hylobates albibarbis_Bornean white-bearded gibbon_Muntiacus atherodes_Bornean yellow muntjac_Unknown insect_Biotic Ugga, Overlap, NA
-1	Spectrogram 1	1	0.000000000	2.999958333	0.000	4000.000	3.0000	4000.000	-63.23	Not-Target, Abiotic_Abiotic Rain, Biotic_Biotic Insect_Biotic_Biotic Bird_Biotic Ugga_Biotic Mammal, Hylobates albibarbis_Bornean white-bearded gibbon_Muntiacus atherodes_Bornean yellow muntjac_Unknown insect_Biotic Ugga, Overlap, NA
