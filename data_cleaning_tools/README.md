@@ -46,75 +46,74 @@ string_gen.py  ──►  annotate in Raven  ──►  validator.py / Annotatio
 ## GUI tools
 
 All GUIs use Tkinter, which comes with Python. Start one with `python <tool>.py`.
+Click a screenshot to see it full size.
 
-### `string_gen.py` — Metadata String Builder
-
-Builds a correctly formatted annotation string from radio buttons and checkboxes, and copies
-it to the clipboard for pasting into Raven. **This file defines the allowed values** for every
-field. `validator.py` and `Annotation_Recheck.py` contain copies of those lists, so update all
-three together.
-
-![Metadata String Builder](screenshots/string_gen.png)
-
-### `annotation_note.py` ✏️ — Annotation Noise Editor
-
-Steps through the selection tables in a folder. It shows the 6 fields as a chart, plus a
-spectrogram and audio player for the matching `.wav`, and lets you edit **only field 5 (Noise
-Environment)**. It warns about unsaved changes on close. The spectrogram needs numpy and
-matplotlib.
-
-![Annotation Noise Editor](screenshots/annotation_note.png)
-
-### `annotation_rule_replacer.py` ✏️ — Annotation Rule Replacer
-
-Applies ordered find-and-replace rules (*if [condition] → find X → replace with Y in field Z*)
-to every selection table in a folder, including subfolders.
-
-- **Presets:** *If No Monkey → Not-Target*, *Biotic Human*, *Biotic Gibbon*, *Biotic Muntjac*
-- **Checks:** row consistency, species sync, folder/target mismatches, monkey vs target,
-  exactly 6 annotation fields
-- **Fixes:** monkey vs Biotic Mammal, monkey vs target, trim stray underscores
-
-![Annotation Rule Replacer](screenshots/annotation_rule_replacer.png)
-
-### `keyword_file_classifier_gui.py` ✏️ — Primate Audio & Annotation Classifier
-
-You choose a **Source**, a **Filter** and an **Output** folder. The tool runs four stages:
-Scan → Isolate wav/txt pairs (setting aside duplicates and unpaired files) → Remove clips
-already in the Filter folder → **Copy** each pair into a category folder by annotation keyword.
-
-- **Verify Folder Layout** checks that each clip is in the right folder.
-- **Sync Selection Contexts** compares selection tables against the filter copies.
-- **Reports** saved to the output folder: `filtered_out_summary.csv`,
-  `layout_verification_report.csv`, `context_sync_report.csv`.
-
-![Primate Audio & Annotation Classifier](screenshots/keyword_file_classifier_gui.png)
-
-### `keyword_file_mover_gui.py` ✏️ — Selection Table Keyword Mover
-
-Searches selection tables for keywords, using OR or AND matching, across either the whole file
-or only the Annotation column (optionally case-sensitive). It **moves** matching wav/txt pairs
-to a destination folder. It can also find target clips sitting in a "Negative" folder and offer
-to move them to the correct "Positive" folder.
-
-![Selection Table Keyword Mover](screenshots/keyword_file_mover_gui.png)
-
-### `random_pair_mover_gui.py` ✏️ — Random Pair File Mover & Copier
-
-You add one or more source folders and set how many pairs to sample from each. It then randomly
-**copies or moves** wav/txt pairs to a destination folder, either keeping or flattening the folder
-structure, with a rename/overwrite/skip setting for name clashes. It is used to build training
-and test subsets.
-
-![Random Pair File Mover & Copier](screenshots/random_pair_mover_gui.png)
-
-### `duplicate_viewer_gui.py` ✏️ — Duplicate Viewer
-
-Finds files with the same name anywhere under a folder and groups them by base name. It lists
-every copy with its path, size and date, and previews each one: a spectrogram for `.wav`, the
-text for `.txt`. The unwanted copy can be **deleted**.
-
-![Duplicate Viewer](screenshots/duplicate_viewer_gui.png)
+<table>
+<tr>
+<td width="45%" valign="top"><a href="screenshots/string_gen.png"><img src="screenshots/string_gen.png" alt="Metadata String Builder" width="420"></a></td>
+<td valign="top">
+<h3><code>string_gen.py</code><br>Metadata String Builder</h3>
+<p>Builds a correctly formatted annotation string from radio buttons and checkboxes, and copies it to the clipboard for pasting into Raven.</p>
+<p><b>This file defines the allowed values</b> for every field. <code>validator.py</code> and <code>Annotation_Recheck.py</code> contain copies of those lists, so update all three together.</p>
+</td>
+</tr>
+<tr>
+<td width="45%" valign="top"><a href="screenshots/annotation_note.png"><img src="screenshots/annotation_note.png" alt="Annotation Noise Editor" width="420"></a></td>
+<td valign="top">
+<h3><code>annotation_note.py</code> ✏️<br>Annotation Noise Editor</h3>
+<p>Steps through the selection tables in a folder. It shows the 6 fields as a chart, plus a spectrogram and audio player for the matching <code>.wav</code>.</p>
+<p>Lets you edit <b>only field 5 (Noise Environment)</b>, and warns about unsaved changes on close. The spectrogram needs numpy and matplotlib.</p>
+</td>
+</tr>
+<tr>
+<td width="45%" valign="top"><a href="screenshots/annotation_rule_replacer.png"><img src="screenshots/annotation_rule_replacer.png" alt="Annotation Rule Replacer" width="420"></a></td>
+<td valign="top">
+<h3><code>annotation_rule_replacer.py</code> ✏️<br>Annotation Rule Replacer</h3>
+<p>Applies ordered find-and-replace rules (<i>if [condition] → find X → replace with Y in field Z</i>) to every selection table in a folder, including subfolders.</p>
+<ul>
+<li><b>Presets:</b> <i>If No Monkey → Not-Target</i>, <i>Biotic Human</i>, <i>Biotic Gibbon</i>, <i>Biotic Muntjac</i></li>
+<li><b>Checks:</b> row consistency, species sync, folder/target mismatches, monkey vs target, exactly 6 annotation fields</li>
+<li><b>Fixes:</b> monkey vs Biotic Mammal, monkey vs target, trim stray underscores</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td width="45%" valign="top"><a href="screenshots/keyword_file_classifier_gui.png"><img src="screenshots/keyword_file_classifier_gui.png" alt="Primate Audio &amp; Annotation Classifier" width="420"></a></td>
+<td valign="top">
+<h3><code>keyword_file_classifier_gui.py</code> ✏️<br>Primate Audio &amp; Annotation Classifier</h3>
+<p>You choose a <b>Source</b>, a <b>Filter</b> and an <b>Output</b> folder. Four stages: Scan → Isolate wav/txt pairs (setting aside duplicates and unpaired files) → Remove clips already in the Filter folder → <b>Copy</b> each pair into a category folder by annotation keyword.</p>
+<ul>
+<li><b>Verify Folder Layout</b> checks that each clip is in the right folder.</li>
+<li><b>Sync Selection Contexts</b> compares selection tables against the filter copies.</li>
+<li><b>Reports:</b> <code>filtered_out_summary.csv</code>, <code>layout_verification_report.csv</code>, <code>context_sync_report.csv</code></li>
+</ul>
+</td>
+</tr>
+<tr>
+<td width="45%" valign="top"><a href="screenshots/keyword_file_mover_gui.png"><img src="screenshots/keyword_file_mover_gui.png" alt="Selection Table Keyword Mover" width="420"></a></td>
+<td valign="top">
+<h3><code>keyword_file_mover_gui.py</code> ✏️<br>Selection Table Keyword Mover</h3>
+<p>Searches selection tables for keywords, using OR or AND matching, across either the whole file or only the Annotation column (optionally case-sensitive).</p>
+<p><b>Moves</b> matching wav/txt pairs to a destination folder. It can also find target clips sitting in a "Negative" folder and offer to move them to the correct "Positive" folder.</p>
+</td>
+</tr>
+<tr>
+<td width="45%" valign="top"><a href="screenshots/random_pair_mover_gui.png"><img src="screenshots/random_pair_mover_gui.png" alt="Random Pair File Mover &amp; Copier" width="420"></a></td>
+<td valign="top">
+<h3><code>random_pair_mover_gui.py</code> ✏️<br>Random Pair File Mover &amp; Copier</h3>
+<p>You add one or more source folders and set how many pairs to sample from each. It then randomly <b>copies or moves</b> wav/txt pairs to a destination folder.</p>
+<p>It can keep or flatten the folder structure, with a rename/overwrite/skip setting for name clashes. Used to build training and test subsets.</p>
+</td>
+</tr>
+<tr>
+<td width="45%" valign="top"><a href="screenshots/duplicate_viewer_gui.png"><img src="screenshots/duplicate_viewer_gui.png" alt="Duplicate Viewer" width="420"></a></td>
+<td valign="top">
+<h3><code>duplicate_viewer_gui.py</code> ✏️<br>Duplicate Viewer</h3>
+<p>Finds files with the same name anywhere under a folder and groups them by base name, listing every copy with its path, size and date.</p>
+<p>Previews each copy (a spectrogram for <code>.wav</code>, the text for <code>.txt</code>), and the unwanted copy can be <b>deleted</b>.</p>
+</td>
+</tr>
+</table>
 
 ---
 
